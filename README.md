@@ -3,6 +3,8 @@
 > 单文件前端（原生 HTML / CSS / JavaScript，零构建、零外部依赖）+ 离线视频分析脚本（Python 3 / OpenCV / FFmpeg）。
 > 面向一个问题：**辅助驾驶在什么条件下应当把控制权交还给人，以及驾驶员还剩多少时间。**
 
+[**在线打开演示**](https://saozhu666.github.io/intelligent-driving-demo/multisensory_adas_demo.html) · [源码仓库](https://github.com/saozhu666/intelligent-driving-demo) · [MIT License](LICENSE)
+
 ## 项目简介
 
 面向智能驾驶第一视角多感官路况识别与**不确定性感知人机接管（TOR, Takeover Request）**的交互式演示与实拍分析工具。
@@ -90,6 +92,7 @@ intelligent-driving-demo/
 ├── multisensory_adas_demo.html              # 单文件前端：交互仿真沙盒 + 视频/JSON 回放（HTML+CSS+JS 内联，无外链）
 ├── tools/
 │   └── dashcam_multimodal_tor_analyzer.py   # 离线分析：抽帧 + 声学 + VLM 推理 + 门控，导出 *_tor_analysis.json
+├── LICENSE                                  # MIT
 └── README.md
 ```
 
@@ -264,3 +267,8 @@ python tools/dashcam_multimodal_tor_analyzer.py dashcam.mp4 --provider openai --
 - 声学侧上双耳声像与声源方位估计，把 `azimuth_deg` 从"剧本给定"变为"估计得到"。
 - 把门控公式与适配器抽成可单测的独立模块，补充阈值回归测试与回放数据集的自动化验收。
 - 探索端侧部署（ONNX Runtime / WebGPU）以支撑实时推理，补齐端到端时延预算。
+---
+
+## License
+
+[MIT](LICENSE) © 2026 saozhu666
