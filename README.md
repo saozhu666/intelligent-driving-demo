@@ -3,7 +3,7 @@
 > 单文件前端（原生 HTML / CSS / JavaScript，零构建、零外部依赖）+ 离线视频分析脚本（Python 3 / OpenCV / FFmpeg）。
 > 面向一个问题：**辅助驾驶在什么条件下应当把控制权交还给人，以及驾驶员还剩多少时间。**
 
-[**在线打开演示**](https://saozhu666.github.io/intelligent-driving-demo/multisensory_adas_demo.html) · [源码仓库](https://github.com/saozhu666/intelligent-driving-demo) · [MIT License](LICENSE)
+[**在线打开演示**](https://saozhu666.github.io/intelligent-driving-demo/multisensory_adas_demo.html) · [MIT License](LICENSE)
 
 ## 项目简介
 
