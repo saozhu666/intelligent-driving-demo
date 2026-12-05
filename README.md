@@ -1,3 +1,31 @@
+# MS-ADAS Cockpit — First-Person Multisensory Perception & Uncertainty-Aware Takeover (TOR) Demo
+
+> **Live demo: [saozhu666.github.io/intelligent-driving-demo](https://saozhu666.github.io/intelligent-driving-demo/multisensory_adas_demo.html)** · [MIT License](LICENSE)
+
+**One question drives this project: under what conditions should an assisted-driving system hand control back to the human — and how much time does the driver actually have left?**
+
+MS-ADAS Cockpit is an interactive demo and analysis tool for first-person, multisensory road perception and uncertainty-aware human-machine takeover requests (TOR). It pairs a controllable in-browser simulation sandbox with an offline analyzer for real dashcam footage; both sides share the same fusion/gating formulas and the same JSON contract, so decisions made in the sandbox can be compared frame-by-frame with decisions replayed from real video.
+
+## Highlights
+
+- **Four-modality sensor fusion** — vision, audio, kinematics and driver monitoring (DMS) unified in one validated `MultiSensoryFrame` contract (range-checked confidence, visibility, friction, attention and azimuth fields).
+- **Uncertainty gating with a dynamic takeover time budget** — a fused confidence score `C_total` (vision/audio/friction weighted, with a cross-modal conflict penalty) drives TOR triggering; the time budget adapts to driver attention: `T_budget = 4.00 + (100 − attention) × 0.03` seconds.
+- **Visible four-state machine** — `CRUISE_ASSIST → ADVISORY_ACTION → TOR_WARNING → MANUAL_TAKEOVER`, with minimum-risk maneuver (MRM) braking if the driver does not respond in time, and a post-run safety debrief (reaction time, min TTC, max G).
+- **Three scripted edge-case scenarios** — blind-spot cut-in at an urban intersection, rain-night glare on a low-friction surface, and a construction detour with a distracted driver.
+- **Real dashcam pipeline** — `tools/dashcam_multimodal_tor_analyzer.py` extracts real optical metrics with OpenCV (brightness, overexposure ratio, Laplacian sharpness, frame-difference motion), audio features with FFmpeg (RMS/peak levels, 1.5–4.5 kHz band energy), and VLM semantic inference, then exports a `*_tor_analysis.json` that the web demo replays through the exact same dashboard and state machine.
+
+## Tech
+
+Single-file front end (vanilla HTML/CSS/JavaScript, zero build, zero external dependencies) + Python 3 / OpenCV / FFmpeg offline analysis scripts.
+
+## Author
+
+Built by Lingjun Zhu ([@saozhu666](https://github.com/saozhu666)), a transportation engineering undergraduate at Harbin Institute of Technology (Weihai), exploring how AI agents can build real, verifiable engineering simulations.
+
+---
+
+中文文档在下方 · Full documentation (in Chinese) below.
+
 # MS-ADAS Cockpit · 第一视角多感官路况识别与 TOR 接管演示
 
 > 单文件前端（原生 HTML / CSS / JavaScript，零构建、零外部依赖）+ 离线视频分析脚本（Python 3 / OpenCV / FFmpeg）。
